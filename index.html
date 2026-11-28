@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN / REGISTER ================= -->
+
+<div id="authPage">
+
+    <div class="auth-container">
+
+        <div class="auth-left">
+            <div class="brand-big">ShopEase</div>
+
+            <h1>Shop Smart.<br>Live Better.</h1>
+
+            <p>
+                Discover amazing products at the best prices.
+                Login or create an account to start shopping.
+            </p>
+
+            <div class="auth-features">
+                <span>✓ Best Prices</span>
+                <span>✓ Fast Delivery</span>
+                <span>✓ Secure Shopping</span>
+            </div>
+        </div>
+
+        <div class="auth-right">
+
+            <!-- LOGIN -->
+
+            <div id="loginSection">
+
+                <h2>Welcome Back 👋</h2>
+
+                <p class="auth-subtitle">
+                    Login to continue shopping
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                            >
+
+                            <button
+                                type="button"
+                                class="eye-btn"
+                                onclick="togglePassword('loginPassword', this)"
+                            >
+                                👁️
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="loginError" class="error-message"></p>
+
+                    <button type="submit" class="auth-btn">
+                        Login
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <button type="button" onclick="showRegister()">
+                        Register
+                    </button>
+                </p>
+
+            </div>
+
+
+            <!-- REGISTER -->
+
+            <div id="registerSection" style="display:none;">
+
+                <h2>Create Account 🛍️</h2>
+
+                <p class="auth-subtitle">
+                    Register to start shopping
+                </p>
+
+                <form id="registerForm">
+
+                    <div class="input-group">
+                        <label>Full Name</label>
+
+                        <input
+                            type="text"
+                            id="regName"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            id="regEmail"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label>Phone Number</label>
+
+                        <input
+                            type="text"
+                            id="regPhone"
+                            placeholder="10 digit phone number"
+                            maxlength="10"
+                        >
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="regPassword"
+                                placeholder="Minimum 6 characters"
+                            >
+
+                            <button
+                                type="button"
+                                class="eye-btn"
+                                onclick="togglePassword('regPassword', this)"
+                            >
+                                👁️
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Confirm Password</label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm password"
+                            >
+
+                            <button
+                                type="button"
+                                class="eye-btn"
+                                onclick="togglePassword('confirmPassword', this)"
+                            >
+                                👁️
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="registerError" class="error-message"></p>
+
+                    <button type="submit" class="auth-btn">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="switch-text">
+                    Already have an account?
+
+                    <button type="button" onclick="showLogin()">
+                        Login
+                    </button>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SHOPPING PAGE ================= -->
+
+<div id="shoppingPage" style="display:none;">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ShopEase
+        </div>
+
+        <div class="nav-actions">
+
+            <span id="userDisplay" class="user-display"></span>
+
+            <button
+                id="themeToggle"
+                class="nav-icon"
+                title="Dark / Light Mode"
+            >
+                🌙
+            </button>
+
+            <button
+                id="wishlistButton"
+                class="nav-icon"
+                title="Wishlist"
+            >
+                ❤️
+            </button>
+
+            <button
+                id="openCart"
+                class="cart-button"
+            >
+                🛒
+                <span id="cartCount">0</span>
+            </button>
+
+            <!-- HAMBURGER - LAPTOP + MOBILE -->
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+            >
+                ☰
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- DROPDOWN MENU -->
+
+    <div id="mobileMenu" class="mobile-menu">
+
+        <a href="#home">
+            🏠 Home
+        </a>
+
+        <a href="#categories">
+            📂 Categories
+        </a>
+
+        <a href="#products">
+            🛍️ Products
+        </a>
+
+        <a href="#offers">
+            🔥 Offers
+        </a>
+
+        <button id="mobileWishlist">
+            ❤️ Wishlist
+        </button>
+
+        <button id="mobileLogout">
+            🚪 Logout
+        </button>
+
+    </div>
+
+
+    <!-- HERO -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-small">
+                BIG SALE IS LIVE
+            </span>
+
+            <h1>
+                Discover Your
+                <span>Perfect Style</span>
+            </h1>
+
+            <p>
+                Shop the latest fashion, electronics,
+                accessories and more at amazing prices.
+            </p>
+
+            <a href="#products" class="shop-now">
+                Shop Now →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80"
+                alt="Shopping"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <div>
+            <strong>🚚 Free Delivery</strong>
+            <span>On orders above ₹999</span>
+        </div>
+
+        <div>
+            <strong>🔒 Secure Payment</strong>
+            <span>100% secure checkout</span>
+        </div>
+
+        <div>
+            <strong>🔄 Easy Returns</strong>
+            <span>7 days return policy</span>
+        </div>
+
+        <div>
+            <strong>⭐ Best Quality</strong>
+            <span>Premium products</span>
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section id="categories" class="categories-section">
+
+        <div class="section-heading">
+
+            <span>SHOP BY CATEGORY</span>
+
+            <h2>Explore Categories</h2>
+
+        </div>
+
+        <div class="category-list">
+
+            <button class="category active" data-category="All">
+                🛍️ All
+            </button>
+
+            <button class="category" data-category="Fashion">
+                👗 Fashion
+            </button>
+
+            <button class="category" data-category="Electronics">
+                💻 Electronics
+            </button>
+
+            <button class="category" data-category="Footwear">
+                👟 Footwear
+            </button>
+
+            <button class="category" data-category="Accessories">
+                👜 Accessories
+            </button>
+
+            <button class="category" data-category="Beauty">
+                💄 Beauty
+            </button>
+
+            <button class="category" data-category="Lifestyle">
+                🏠 Lifestyle
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+
+    <section id="products" class="products-section">
+
+        <div class="products-top">
+
+            <div>
+
+                <span>OUR COLLECTION</span>
+
+                <h2>Popular Products</h2>
+
+            </div>
+
+            <div class="product-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search products..."
+                >
+
+                <select id="sortProducts">
+
+                    <option value="default">
+                        Sort By
+                    </option>
+
+                    <option value="low">
+                        Price: Low to High
+                    </option>
+
+                    <option value="high">
+                        Price: High to Low
+                    </option>
+
+                    <option value="rating">
+                        Rating
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div
+            id="productsContainer"
+            class="products-grid"
+        ></div>
+
+    </section>
+
+
+    <!-- OFFER -->
+
+    <section id="offers" class="offer-section">
+
+        <div>
+
+            <span>LIMITED TIME OFFER</span>
+
+            <h2>
+                Get up to
+                <strong>50% OFF</strong>
+            </h2>
+
+            <p>
+                Grab your favourite products before
+                the offer ends.
+            </p>
+
+            <a href="#products">
+                Shop Offers →
+            </a>
+
+        </div>
+
+        <div class="offer-icon">
+            🛍️
+        </div>
+
+    </section>
+
+
+    <!-- NEWSLETTER -->
+
+    <section class="newsletter">
+
+        <h2>Stay Updated</h2>
+
+        <p>
+            Subscribe for latest offers and new products.
+        </p>
+
+        <form id="newsletterForm">
+
+            <input
+                type="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <button>
+                Subscribe
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- CART OVERLAY -->
+
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+
+    <!-- CART -->
+
+    <aside id="cartSidebar" class="cart-sidebar">
+
+        <div class="cart-header">
+
+            <h2>
+                Your Cart 🛒
+            </h2>
+
+            <button id="closeCart">
+                ✕
+            </button>
+
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-bottom">
+
+            <div class="cart-total">
+
+                <span>Total</span>
+
+                <strong>
+                    ₹<span id="totalPrice">0</span>
+                </strong>
+
+            </div>
+
+            <button
+                id="checkout"
+                class="checkout-btn"
+            >
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CHECKOUT -->
+
+    <div id="checkoutModal" class="modal">
+
+        <div class="modal-content">
+
+            <button
+                class="modal-close"
+                id="closeCheckout"
+            >
+                ✕
+            </button>
+
+            <h2>
+                Checkout 🛍️
+            </h2>
+
+            <p>
+                Enter your delivery details.
+            </p>
+
+            <form id="checkoutForm">
+
+                <input
+                    type="text"
+                    id="checkoutName"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="checkoutEmail"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="checkoutPhone"
+                    placeholder="Phone Number"
+                    maxlength="10"
+                    required
+                >
+
+                <textarea
+                    id="checkoutAddress"
+                    placeholder="Delivery Address"
+                    required
+                ></textarea>
+
+                <div class="checkout-total">
+
+                    <span>Total</span>
+
+                    <strong>
+                        ₹<span id="checkoutTotal">0</span>
+                    </strong>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="place-order"
+                >
+                    Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME POPUP -->
+
+    <div id="welcomePopup" class="welcome-popup">
+
+        <div class="welcome-box">
+
+            <button id="closeWelcome">
+                ✕
+            </button>
+
+            <div class="welcome-icon">
+                🎉
+            </div>
+
+            <h2 id="welcomeName">
+                Welcome!
+            </h2>
+
+            <p>
+                Great to see you.
+                Happy Shopping! 🛍️
+            </p>
+
+            <button
+                id="startShopping"
+                class="welcome-btn"
+            >
+                Start Shopping
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div id="toast" class="toast"></div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h2>ShopEase</h2>
+
+                <p>
+                    Your favourite destination
+                    for online shopping.
+                </p>
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#offers">Offers</a>
+
+            </div>
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <p>📧 support@shopease.com</p>
+                <p>📞 +91 9876543210</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 ShopEase. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
